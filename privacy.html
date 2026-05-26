@@ -95,6 +95,7 @@
       --paper: #FFFFFF;
       --coal: #14130F;
       --accent: #326BC8;
+      --grid-line: rgba(31, 111, 214, 0.09);
       --max: 1360px;
       --gutter: clamp(20px, 4vw, 48px);
       color-scheme: light;
@@ -110,6 +111,7 @@
       --sand-2: #33302A;
       --paper: #1C1B17;
       --coal: #0A0907;
+      --grid-line: rgba(239, 233, 216, 0.08);
       color-scheme: dark;
     }
 
@@ -124,6 +126,7 @@
         --sand-2: #33302A;
         --paper: #1C1B17;
         --coal: #0A0907;
+        --grid-line: rgba(239, 233, 216, 0.08);
         color-scheme: dark;
       }
     }
@@ -139,7 +142,11 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(0deg, var(--grid-line) 1px, transparent 1px),
+        var(--bg);
+      background-size: 64px 64px, 64px 64px, auto;
       color: var(--ink);
       font-family: "Inter Tight", system-ui, -apple-system, sans-serif;
       font-size: 16px;
