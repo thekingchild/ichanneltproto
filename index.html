@@ -77,7 +77,7 @@
       ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Queen Elizabeth Road, Mokola",
+        "streetAddress": "Lagos, Ibadan",
         "addressLocality": "Ibadan",
         "postalCode": "200212",
         "addressCountry": "NG"
@@ -125,7 +125,7 @@
       ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Queen Elizabeth Road, Mokola",
+        "streetAddress": "Lagos, Ibadan",
         "addressLocality": "Ibadan",
         "postalCode": "200212",
         "addressRegion": "Oyo State",
@@ -1148,8 +1148,8 @@
     .services__grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0;
-      border-top: 1px solid var(--hair);
+      gap: 18px;
+      margin-top: 28px;
     }
 
     @media (min-width: 700px) {
@@ -1165,38 +1165,65 @@
     }
 
     .svc {
-      padding: 36px 28px 36px 0;
-      border-bottom: 1px solid var(--hair);
+      --svc-surface: rgba(255, 255, 255, 0.72);
+      --svc-border: rgba(30, 38, 52, 0.12);
+      --svc-shadow: 0 20px 40px rgba(17, 24, 39, 0.06);
+      padding: 30px 26px 24px;
+      min-height: 250px;
+      border: 1px solid var(--svc-border);
+      border-radius: 26px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(245, 240, 230, 0.88)),
+        var(--svc-surface);
+      box-shadow: var(--svc-shadow);
       position: relative;
+      overflow: hidden;
       display: grid;
       grid-template-rows: auto 1fr auto;
-      gap: 16px;
-      transition: background .3s ease, padding .3s ease;
+      gap: 18px;
+      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease, background .35s ease;
+    }
+
+    .svc::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(26, 115, 232, 0.12), transparent 36%),
+        linear-gradient(135deg, rgba(26, 115, 232, 0.05), transparent 52%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .svc>* {
+      position: relative;
+      z-index: 1;
     }
 
     @media (min-width: 700px) {
       .svc {
-        padding: 36px 28px;
-        border-right: 1px solid var(--hair);
-      }
-
-      .svc:nth-child(2n) {
-        border-right: 0;
+        padding: 34px 30px 26px;
       }
     }
 
     .svc:hover {
-      background: var(--sand);
+      transform: translateY(-8px);
+      border-color: rgba(26, 115, 232, 0.2);
+      box-shadow: 0 26px 54px rgba(17, 24, 39, 0.12);
     }
 
-    @media (min-width: 1100px) {
-      .svc:nth-child(2n) {
-        border-right: 1px solid var(--hair);
-      }
+    .svc:first-child {
+      background:
+        radial-gradient(circle at top left, rgba(107, 174, 255, 0.24), transparent 32%),
+        linear-gradient(160deg, #17345C 0%, #0F2747 58%, #132B4D 100%);
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 26px 60px rgba(11, 26, 48, 0.24);
+    }
 
-      .svc:nth-child(3n) {
-        border-right: 0;
-      }
+    .svc:first-child::before {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent 48%),
+        radial-gradient(circle at 85% 12%, rgba(128, 199, 255, 0.24), transparent 22%);
     }
 
     .svc__num {
@@ -1206,6 +1233,36 @@
       letter-spacing: 0.1em;
     }
 
+    .svc__head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .svc__icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: 1px solid rgba(30, 38, 52, 0.08);
+      background: rgba(255, 255, 255, 0.72);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex: 0 0 auto;
+      transition: transform .35s ease, background .35s ease, color .35s ease;
+    }
+
+    .svc__icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .svc__title {
       font-family: "Instrument Serif", serif;
       font-size: 28px;
@@ -1213,12 +1270,73 @@
       font-weight: 400;
       margin: 0;
       letter-spacing: -0.01em;
+      position: relative;
+      padding-right: 66px;
+    }
+
+    .svc__title::after {
+      content: "\25CE";
+      position: absolute;
+      top: -2px;
+      right: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: 1px solid rgba(30, 38, 52, 0.08);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+      display: grid;
+      place-items: center;
+      font-family: "JetBrains Mono";
+      font-size: 15px;
+      color: var(--accent);
+      transition: transform .35s ease, background .35s ease, border-color .35s ease;
+    }
+
+    .svc:nth-child(2) .svc__title::after {
+      content: "</>";
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .svc:nth-child(3) .svc__title::after {
+      content: "\2601";
+      font-size: 16px;
+    }
+
+    .svc:nth-child(4) .svc__title::after {
+      content: "\25A6";
+      font-size: 16px;
+    }
+
+    .svc:nth-child(5) .svc__title::after {
+      content: "A+";
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .svc:nth-child(6) .svc__title::after {
+      content: "\260E";
+      font-size: 15px;
     }
 
     .svc__desc {
       color: var(--ink-2);
       font-size: 14.5px;
+      line-height: 1.65;
       max-width: 38ch;
+      margin: 0;
+    }
+
+    .svc__desc::after {
+      content: "Explore service  \2197";
+      display: block;
+      margin-top: 24px;
+      font-family: "JetBrains Mono";
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
     .svc__cta {
@@ -1246,6 +1364,189 @@
       border-color: var(--accent);
       color: white;
       transform: rotate(-45deg);
+    }
+
+    .svc:hover .svc__icon {
+      transform: translateY(-2px);
+      background: rgba(26, 115, 232, 0.1);
+    }
+
+    .svc:hover .svc__title::after {
+      transform: translateY(-2px);
+      background: rgba(26, 115, 232, 0.1);
+      border-color: rgba(26, 115, 232, 0.16);
+    }
+
+    .svc:first-child .svc__num,
+    .svc:first-child .svc__desc,
+    .svc:first-child .svc__cta {
+      color: rgba(239, 244, 255, 0.78);
+    }
+
+    .svc:first-child .svc__title {
+      color: white;
+    }
+
+    .svc:first-child .svc__icon {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: white;
+    }
+
+    .svc:first-child .svc__title::after {
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      color: white;
+    }
+
+    .svc:first-child .svc__desc::after {
+      color: rgba(239, 244, 255, 0.78);
+    }
+
+    .svc:first-child .svc__cta .arrow {
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .svc:first-child:hover .svc__cta .arrow {
+      background: white;
+      border-color: white;
+      color: #10294A;
+    }
+
+    html[data-theme="dark"] .svc {
+      --svc-border: rgba(239, 233, 216, 0.14);
+      --svc-shadow: 0 22px 52px rgba(0, 0, 0, 0.28);
+      background:
+        radial-gradient(circle at top right, rgba(50, 107, 200, 0.13), transparent 34%),
+        linear-gradient(180deg, rgba(37, 35, 30, 0.94), rgba(24, 23, 20, 0.98));
+      box-shadow: var(--svc-shadow);
+    }
+
+    html[data-theme="dark"] .svc::before {
+      background:
+        linear-gradient(135deg, rgba(239, 233, 216, 0.08), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(98, 153, 236, 0.16), transparent 24%);
+      opacity: 1;
+    }
+
+    html[data-theme="dark"] .svc:hover {
+      border-color: rgba(98, 153, 236, 0.34);
+      box-shadow: 0 28px 62px rgba(0, 0, 0, 0.38);
+    }
+
+    html[data-theme="dark"] .svc__num,
+    html[data-theme="dark"] .svc__desc::after {
+      color: rgba(239, 233, 216, 0.58);
+    }
+
+    html[data-theme="dark"] .svc__desc {
+      color: rgba(239, 233, 216, 0.78);
+    }
+
+    html[data-theme="dark"] .svc__title::after {
+      background: rgba(239, 233, 216, 0.08);
+      border-color: rgba(239, 233, 216, 0.12);
+      color: #8FB8FF;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    }
+
+    html[data-theme="dark"] .svc:hover .svc__title::after {
+      background: rgba(98, 153, 236, 0.16);
+      border-color: rgba(98, 153, 236, 0.26);
+    }
+
+    html[data-theme="dark"] .svc:first-child {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(122, 176, 255, 0.22), transparent 28%),
+        linear-gradient(160deg, #1E3F68 0%, #132D4F 56%, #101F36 100%);
+      border-color: rgba(151, 193, 255, 0.18);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+    }
+
+    html[data-theme="dark"] .svc:first-child::before {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 48%),
+        radial-gradient(circle at 84% 10%, rgba(137, 196, 255, 0.25), transparent 22%);
+    }
+
+    html[data-theme="dark"] .svc:first-child .svc__title::after {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    html[data-theme="dark"] .svc:first-child .svc__desc::after {
+      color: rgba(239, 244, 255, 0.78);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="system"] .svc {
+        --svc-border: rgba(239, 233, 216, 0.14);
+        --svc-shadow: 0 22px 52px rgba(0, 0, 0, 0.28);
+        background:
+          radial-gradient(circle at top right, rgba(50, 107, 200, 0.13), transparent 34%),
+          linear-gradient(180deg, rgba(37, 35, 30, 0.94), rgba(24, 23, 20, 0.98));
+        box-shadow: var(--svc-shadow);
+      }
+
+      html[data-theme="system"] .svc::before {
+        background:
+          linear-gradient(135deg, rgba(239, 233, 216, 0.08), transparent 44%),
+          radial-gradient(circle at 88% 12%, rgba(98, 153, 236, 0.16), transparent 24%);
+        opacity: 1;
+      }
+
+      html[data-theme="system"] .svc:hover {
+        border-color: rgba(98, 153, 236, 0.34);
+        box-shadow: 0 28px 62px rgba(0, 0, 0, 0.38);
+      }
+
+      html[data-theme="system"] .svc__num,
+      html[data-theme="system"] .svc__desc::after {
+        color: rgba(239, 233, 216, 0.58);
+      }
+
+      html[data-theme="system"] .svc__desc {
+        color: rgba(239, 233, 216, 0.78);
+      }
+
+      html[data-theme="system"] .svc__title::after {
+        background: rgba(239, 233, 216, 0.08);
+        border-color: rgba(239, 233, 216, 0.12);
+        color: #8FB8FF;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      }
+
+      html[data-theme="system"] .svc:hover .svc__title::after {
+        background: rgba(98, 153, 236, 0.16);
+        border-color: rgba(98, 153, 236, 0.26);
+      }
+
+      html[data-theme="system"] .svc:first-child {
+        background:
+          radial-gradient(circle at 18% 12%, rgba(122, 176, 255, 0.22), transparent 28%),
+          linear-gradient(160deg, #1E3F68 0%, #132D4F 56%, #101F36 100%);
+        border-color: rgba(151, 193, 255, 0.18);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+      }
+
+      html[data-theme="system"] .svc:first-child::before {
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 48%),
+          radial-gradient(circle at 84% 10%, rgba(137, 196, 255, 0.25), transparent 22%);
+      }
+
+      html[data-theme="system"] .svc:first-child .svc__title::after {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+
+      html[data-theme="system"] .svc:first-child .svc__desc::after {
+        color: rgba(239, 244, 255, 0.78);
+      }
     }
 
     /* ---------- Process ---------- */
@@ -2752,7 +3053,7 @@
           <h4>Contact</h4>
           <a href="mailto:hello@ichanneltech.com">hello@ichanneltech.com</a>
           <a href="https://wa.me/2348104370474" target="_blank" rel="noopener">+234 810 437 0474 — WhatsApp</a>
-          <a>Queen Elizabeth Rd, Mokola<br>Ibadan 200212, Nigeria</a>
+          <a>Lagos, Ibadan, Nigeria</a>
         </div>
         <div class="foot">
           <h4>Connect</h4>
