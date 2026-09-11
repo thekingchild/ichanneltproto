@@ -1150,6 +1150,7 @@
       grid-template-columns: 1fr;
       gap: 18px;
       margin-top: 28px;
+      perspective: 1200px;
     }
 
     @media (min-width: 700px) {
@@ -1168,6 +1169,13 @@
       --svc-surface: rgba(255, 255, 255, 0.72);
       --svc-border: rgba(30, 38, 52, 0.12);
       --svc-shadow: 0 20px 40px rgba(17, 24, 39, 0.06);
+      --mx: 0px;
+      --my: 0px;
+      --rx: 0deg;
+      --ry: 0deg;
+      --lift: 0px;
+      --gx: 50%;
+      --gy: 50%;
       padding: 30px 26px 24px;
       min-height: 250px;
       border: 1px solid var(--svc-border);
@@ -1181,7 +1189,15 @@
       display: grid;
       grid-template-rows: auto 1fr auto;
       gap: 18px;
-      transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease, background .35s ease;
+      transform-style: preserve-3d;
+      transform: translate3d(var(--mx), calc(var(--my) + var(--lift)), 0) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, border-color .35s ease, background .35s ease;
+      will-change: transform;
+    }
+
+    .svc.is-magnet {
+      transition-duration: 0s, .35s, .35s, .35s;
+      transition-timing-function: linear, ease, ease, ease;
     }
 
     .svc::before {
@@ -1189,15 +1205,22 @@
       position: absolute;
       inset: 0;
       background:
+        radial-gradient(circle at var(--gx) var(--gy), rgba(26, 115, 232, 0.18), transparent 42%),
         radial-gradient(circle at top right, rgba(26, 115, 232, 0.12), transparent 36%),
         linear-gradient(135deg, rgba(26, 115, 232, 0.05), transparent 52%);
       opacity: 0.9;
       pointer-events: none;
+      transition: opacity .35s ease;
+    }
+
+    .svc:hover::before {
+      opacity: 1;
     }
 
     .svc>* {
       position: relative;
       z-index: 1;
+      transform: translateZ(28px);
     }
 
     @media (min-width: 700px) {
@@ -1207,7 +1230,7 @@
     }
 
     .svc:hover {
-      transform: translateY(-8px);
+      --lift: -8px;
       border-color: rgba(26, 115, 232, 0.2);
       box-shadow: 0 26px 54px rgba(17, 24, 39, 0.12);
     }
@@ -3207,6 +3230,72 @@
     const rail = document.getElementById('ttRail');
     document.getElementById('ttPrev').onclick = () => rail.scrollBy({ left: -rail.clientWidth * 0.8, behavior: 'smooth' });
     document.getElementById('ttNext').onclick = () => rail.scrollBy({ left: rail.clientWidth * 0.8, behavior: 'smooth' });
+
+    // ---------- Magnetic service cards ----------
+    (function () {
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const cards = document.querySelectorAll('.svc');
+      cards.forEach(card => {
+        let raf = 0;
+        let target = { mx: 0, my: 0, rx: 0, ry: 0, gx: 50, gy: 50 };
+        let current = { mx: 0, my: 0, rx: 0, ry: 0, gx: 50, gy: 50 };
+        let running = false;
+
+        function apply() {
+          card.style.setProperty('--mx', current.mx.toFixed(2) + 'px');
+          card.style.setProperty('--my', current.my.toFixed(2) + 'px');
+          card.style.setProperty('--rx', current.rx.toFixed(2) + 'deg');
+          card.style.setProperty('--ry', current.ry.toFixed(2) + 'deg');
+          card.style.setProperty('--gx', current.gx.toFixed(1) + '%');
+          card.style.setProperty('--gy', current.gy.toFixed(1) + '%');
+        }
+
+        function tick() {
+          const k = 0.18;
+          current.mx += (target.mx - current.mx) * k;
+          current.my += (target.my - current.my) * k;
+          current.rx += (target.rx - current.rx) * k;
+          current.ry += (target.ry - current.ry) * k;
+          current.gx += (target.gx - current.gx) * k;
+          current.gy += (target.gy - current.gy) * k;
+          apply();
+          const dx = Math.abs(target.mx - current.mx) + Math.abs(target.my - current.my)
+            + Math.abs(target.rx - current.rx) + Math.abs(target.ry - current.ry);
+          if (dx > 0.05) raf = requestAnimationFrame(tick);
+          else {
+            Object.assign(current, target);
+            apply();
+            running = false;
+          }
+        }
+
+        function kick() {
+          if (!running) {
+            running = true;
+            raf = requestAnimationFrame(tick);
+          }
+        }
+
+        card.addEventListener('pointerenter', () => card.classList.add('is-magnet'));
+        card.addEventListener('pointermove', e => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          target.mx = px * 14;
+          target.my = py * 10;
+          target.rx = -py * 7;
+          target.ry = px * 7;
+          target.gx = (e.clientX - r.left) / r.width * 100;
+          target.gy = (e.clientY - r.top) / r.height * 100;
+          kick();
+        });
+        card.addEventListener('pointerleave', () => {
+          card.classList.remove('is-magnet');
+          target = { mx: 0, my: 0, rx: 0, ry: 0, gx: 50, gy: 50 };
+          kick();
+        });
+      });
+    })();
 
     // ---------- Tweaks panel protocol ----------
     const tweakPanel = document.getElementById('tweaks');
