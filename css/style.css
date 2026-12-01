@@ -1929,6 +1929,12 @@ html[data-theme="dark"] .partner:hover .partner-logo {
 .form-error.show { display: block; }
 .form-error a { text-decoration: underline; }
 
+.turnstile-wrap {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+}
+
 .submit-row {
   display: flex;
   justify-content: space-between;
