@@ -1929,6 +1929,21 @@ html[data-theme="dark"] .partner:hover .partner-logo {
 .form-error.show { display: block; }
 .form-error a { text-decoration: underline; }
 
+.form-status {
+  padding: 11px 14px;
+  border-radius: var(--r-sm);
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.form-status:empty { display: none; }
+.form-status.is-error {
+  background: var(--bad-soft);
+  color: var(--bad-ink);
+}
+.form-status a { text-decoration: underline; }
+
 .turnstile-wrap {
   min-height: 65px;
   display: flex;
